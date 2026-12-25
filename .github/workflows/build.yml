@@ -8,6 +8,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Unzip
         run: unzip -q "$(ls -t *.zip | head -1)"
+      - name: Fix error
+        run: sed -i 's/HumansByVote/CrewmatesByVote/g' sickomenuandroid-v1.0.2/gui/tabs/farm_automation.h
       - name: Install tools
         run: |
           sudo apt-get update && sudo apt-get install -y ninja-build
